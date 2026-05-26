@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: #0078b7;
+  --color-brand-dark: #00618f;
+  --color-brand-deep: #063b66;
+  --color-brand-soft: #2bb3ff;
+  --color-brand-green: #0fa83a;
+  --color-brand-green-light: #1ed14a;
+  --color-cream: #f8f2e9;
+  --color-cream-2: #f1e7d8;
+  --color-paper: #fffdfa;
+  --color-ink: #241f1a;
+  --color-ink-soft: #6c6155;
+  --color-line: #e7dccb;
+
+  --font-sans: var(--font-mulish);
+  --font-heading: var(--font-fraunces);
+  --font-arabic: var(--font-cairo);
+
+  --shadow-card: 0 24px 60px -28px rgba(36, 31, 26, 0.38);
+  --shadow-soft: 0 14px 34px -20px rgba(36, 31, 26, 0.3);
+  --shadow-brand: 0 14px 26px -12px rgba(0, 120, 183, 0.65);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mulish), system-ui, sans-serif;
+  background: #f8f2e9;
+  color: #241f1a;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* subtle film-grain texture on top of everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    color: #241f1a;
+  }
+}
+
+[lang="ar"],
+.font-arabic {
+  font-family: var(--font-cairo), "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+}
+
+/* ── Scroll-reveal: fade-up (default) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: transform, opacity;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Scroll-reveal: slide from left ── */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: transform, opacity;
+}
+.reveal-left.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Hero animated gradient ── */
+@keyframes hero-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+.hero-gradient-anim {
+  background: linear-gradient(120deg, #04243f, #063b66, #0a527f, #063b66, #04243f);
+  background-size: 300% 300%;
+  animation: hero-gradient-shift 15s ease infinite;
+}
+
+/* ── Primary button glow pulse on hover ── */
+@keyframes btn-glow-pulse {
+  0%, 100% { box-shadow: 0 14px 26px -12px rgba(0, 120, 183, 0.65); }
+  50%       { box-shadow: 0 14px 36px -6px rgba(0, 120, 183, 0.92), 0 0 28px rgba(0, 120, 183, 0.32); }
+}
+.btn-primary {
+  will-change: transform, box-shadow;
+}
+.btn-primary:hover {
+  animation: btn-glow-pulse 1.6s ease-in-out infinite;
+}
+
+/* ── Card interactive hover: smooth cubic-bezier easing ── */
+.card-interactive {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+/* ── Service card image zoom on parent group hover ── */
+.svc-img {
+  transition: transform 0.6s ease-out;
+  will-change: transform;
+}
+.group:hover .svc-img {
+  transform: scale(1.08);
+}
+
+/* ── Hero parallax element ── */
+.hero-parallax {
+  will-change: transform;
+}
+
+/* ── Reduced-motion overrides ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left {
+    transform: none !important;
+    transition: opacity 0.3s ease !important;
+    will-change: auto;
+  }
+  .hero-gradient-anim {
+    animation: none !important;
+    background: linear-gradient(120deg, #04243f 0%, #063b66 45%, #0a527f 100%);
+    background-size: 100% 100%;
+  }
+  .btn-primary:hover {
+    animation: none !important;
+  }
+  .hero-parallax {
+    transform: none !important;
+    will-change: auto;
+  }
+  .svc-img,
+  .group:hover .svc-img {
+    transform: none !important;
+    transition: none !important;
+  }
 }

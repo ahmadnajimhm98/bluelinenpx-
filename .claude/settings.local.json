@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next *)",
+      "PowerShell(Get-ChildItem \"C:\\\\Dev\\\\bluelinenpx\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\03-api-reference\" -Directory | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem \"C:\\\\Dev\\\\bluelinenpx\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\03-api-reference\\\\02-components\" | ForEach-Object { $_.Name })"
+    ]
+  }
+}
