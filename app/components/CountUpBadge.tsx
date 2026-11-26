@@ -9,17 +9,18 @@ type Props = {
 };
 
 export default function CountUpBadge({ to, suffix = "", duration = 1500 }: Props) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLElement>(null);
+  // null = animation not yet started; renders `to` so SSR and pre-scroll state
+  // show the final value instead of "0"
+  const [count, setCount] = useState<number | null>(null);
+  const elementRef = useRef<HTMLElement | null>(null);
   const fired = useRef(false);
 
   useEffect(() => {
-    const node = ref.current;
+    const node = elementRef.current;
     if (!node) return;
 
-    // Skip animation in reduced-motion; jump straight to final value
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(to);
+      // No animation; value is already showing correctly via null → `to` fallback
       return;
     }
 
@@ -32,15 +33,14 @@ export default function CountUpBadge({ to, suffix = "", duration = 1500 }: Props
           const start = performance.now();
           const tick = (now: number) => {
             const progress = Math.min((now - start) / duration, 1);
-            // ease-out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
+            const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
             setCount(Math.round(eased * to));
             if (progress < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
         }
       },
-      { threshold: 0.5 },
+      { threshold: 0.3 },
     );
 
     io.observe(node);
@@ -49,10 +49,10 @@ export default function CountUpBadge({ to, suffix = "", duration = 1500 }: Props
 
   return (
     <b
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={(el) => { elementRef.current = el; }}
       className="block font-heading text-[2rem] leading-none"
     >
-      {count}{suffix}
+      {count === null ? to : count}{suffix}
     </b>
   );
 }

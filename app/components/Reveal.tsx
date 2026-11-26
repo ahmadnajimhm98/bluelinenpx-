@@ -34,7 +34,7 @@ export default function Reveal({
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.06 },
     );
 
     io.observe(node);

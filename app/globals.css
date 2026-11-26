@@ -4,7 +4,7 @@
   --color-brand: #0078b7;
   --color-brand-dark: #00618f;
   --color-brand-deep: #063b66;
-  --color-brand-soft: #2bb3ff;
+  --color-brand-soft: #1e90d0;
   --color-brand-green: #0fa83a;
   --color-brand-green-light: #1ed14a;
   --color-cream: #f8f2e9;
@@ -25,6 +25,13 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ── Global keyboard focus ring ── */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 body {
@@ -71,62 +78,88 @@ body::before {
 /* ── Scroll-reveal: fade-up (default) ── */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+  /* will-change is set only while the animation is pending, then cleared by .in */
   will-change: transform, opacity;
 }
 .reveal.in {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 /* ── Scroll-reveal: slide from left ── */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-32px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateX(-20px);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
   will-change: transform, opacity;
 }
 .reveal-left.in {
   opacity: 1;
   transform: translateX(0);
+  will-change: auto;
 }
 
 /* ── Hero animated gradient ── */
 @keyframes hero-gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50%       { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 .hero-gradient-anim {
-  background: linear-gradient(120deg, #04243f, #063b66, #0a527f, #063b66, #04243f);
+  background: linear-gradient(
+    120deg,
+    #04243f,
+    #063b66,
+    #0a527f,
+    #063b66,
+    #04243f
+  );
   background-size: 300% 300%;
   animation: hero-gradient-shift 15s ease infinite;
 }
 
 /* ── Primary button glow pulse on hover ── */
 @keyframes btn-glow-pulse {
-  0%, 100% { box-shadow: 0 14px 26px -12px rgba(0, 120, 183, 0.65); }
-  50%       { box-shadow: 0 14px 36px -6px rgba(0, 120, 183, 0.92), 0 0 28px rgba(0, 120, 183, 0.32); }
-}
-.btn-primary {
-  will-change: transform, box-shadow;
+  0%,
+  100% {
+    box-shadow: 0 14px 26px -12px rgba(0, 120, 183, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px -6px rgba(0, 120, 183, 0.92),
+      0 0 28px rgba(0, 120, 183, 0.32);
+  }
 }
 .btn-primary:hover {
+  will-change: transform, box-shadow;
   animation: btn-glow-pulse 1.6s ease-in-out infinite;
 }
 
 /* ── Card interactive hover: smooth cubic-bezier easing ── */
 .card-interactive {
   transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-interactive:hover {
   will-change: transform;
 }
 
 /* ── Service card image zoom on parent group hover ── */
 .svc-img {
   transition: transform 0.6s ease-out;
-  will-change: transform;
 }
 .group:hover .svc-img {
+  will-change: transform;
   transform: scale(1.08);
 }
 
@@ -135,29 +168,145 @@ body::before {
   will-change: transform;
 }
 
+/* ── Hero trust cards: dark frosted-glass ── */
+/* Solid fallback for browsers without backdrop-filter */
+.hero-trust-card {
+  background-color: rgba(4, 28, 49, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .hero-trust-card {
+    background-color: rgba(4, 28, 49, 0.52);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* ── Service card accent bar — scale in on hover ── */
+.svc-accent {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Accordion: grid-template-rows height animation ── */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.3s ease;
+}
+.faq-content.open {
+  grid-template-rows: 1fr;
+}
+.faq-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── FAQ chevron rotation ── */
+.faq-chevron {
+  transition: transform 0.3s ease;
+}
+
+/* ── Arabic: switch all text to Cairo ── */
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] h5,
+html[lang="ar"] h6 {
+  font-family: var(--font-cairo), "Segoe UI", Arial, sans-serif;
+}
+
+/* ── RTL: reverse slide-in direction for reveal-left ── */
+html[dir="rtl"] .reveal-left {
+  transform: translateX(20px);
+}
+html[dir="rtl"] .reveal-left.in {
+  transform: translateX(0);
+}
+
 /* ── Reduced-motion overrides ── */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal-left {
-    transform: none !important;
-    transition: opacity 0.3s ease !important;
+    transform: none;
+    transition: opacity 0.3s ease;
     will-change: auto;
   }
   .hero-gradient-anim {
-    animation: none !important;
+    animation: none;
     background: linear-gradient(120deg, #04243f 0%, #063b66 45%, #0a527f 100%);
     background-size: 100% 100%;
   }
   .btn-primary:hover {
-    animation: none !important;
+    will-change: auto;
+    animation: none;
+  }
+  .card-interactive:hover {
+    will-change: auto;
+  }
+  .group:hover .svc-img {
+    will-change: auto;
   }
   .hero-parallax {
-    transform: none !important;
+    transform: none;
     will-change: auto;
   }
   .svc-img,
   .group:hover .svc-img {
-    transform: none !important;
-    transition: none !important;
+    transform: none;
+    transition: none;
   }
+  .whatsapp-btn,
+  .whatsapp-btn:hover {
+    transform: none;
+    transition: none;
+  }
+  .faq-content {
+    transition: none;
+  }
+  .faq-chevron {
+    transition: none;
+  }
+  .hero-trust-card,
+  .hero-trust-card:hover {
+    transform: none;
+    box-shadow: none;
+    transition: opacity 0.3s ease;
+  }
+  .svc-card,
+  .svc-card:hover {
+    transform: none;
+    box-shadow: none;
+    transition: opacity 0.3s ease;
+  }
+  .svc-accent {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+/* ── Language transition: full-viewport blur overlay ── */
+/* backdrop-filter blurs everything behind it (entire page, including fixed header)
+   without touching any stacking context — no broken fixed positioning */
+.lang-blur-overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 9000; /* above all page content, below grain (9999) */
+  pointer-events: none;
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.3s ease;
+  -webkit-transition: -webkit-backdrop-filter 0.3s ease;
+}
+
+html.lang-blur .lang-blur-overlay {
+  backdrop-filter: blur(30px);
+}
+
+/* ── Language transition: freeze all animations while locale swaps ── */
+html.lang-switching * {
+  transition: none !important;
 }

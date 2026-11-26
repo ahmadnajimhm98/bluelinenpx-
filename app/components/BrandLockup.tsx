@@ -7,7 +7,7 @@ type Props = {
 };
 
 export default function BrandLockup({ size = "sm", dark = false }: Props) {
-  const blue = dark ? "#2bb3ff" : "#0078b7";
+  const blue = dark ? "#2A9BD8" : "#0078b7";
   const green = dark ? "#1ed14a" : "#0fa83a";
   const neutral = dark ? "#ffffff" : "#241f1a";
   const isLg = size === "lg";
